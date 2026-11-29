@@ -1,17 +1,33 @@
-/* Warm Vellum reading toggle (saved in localStorage) and the Comparison table lens filter. */
+/* Warm Vellum / Parchment reading toggle (saved in localStorage) and the Comparison table lens filter. */
 (function(){
-  var root = document.documentElement, KEY = 'soul-theme';
+  var root = document.documentElement, KEY = 'soul-theme', SEEN = 'soul-theme-toggle-seen';
   function set(v){
     if (v === 'vellum') root.setAttribute('data-theme', 'vellum'); else root.removeAttribute('data-theme');
     try { localStorage.setItem(KEY, v); } catch(e){}
     var b = document.getElementById('theme-toggle');
-    if (b){ b.setAttribute('aria-pressed', v === 'vellum' ? 'true' : 'false'); b.textContent = v === 'vellum' ? 'Observatory view' : 'Warm Vellum'; }
+    if (b){ b.setAttribute('aria-pressed', v === 'vellum' ? 'true' : 'false'); b.textContent = v === 'vellum' ? 'Parchment view' : 'Warm Vellum'; }
+  }
+  function markSeen(b){
+    try { localStorage.setItem(SEEN, '1'); } catch(e){}
+    if (b) b.classList.remove('is-attention');
   }
   document.addEventListener('DOMContentLoaded', function(){
     var b = document.getElementById('theme-toggle');
     if (b){
       set(root.getAttribute('data-theme') === 'vellum' ? 'vellum' : 'observatory');
-      b.addEventListener('click', function(){ set(root.getAttribute('data-theme') === 'vellum' ? 'observatory' : 'vellum'); });
+      var seen = false;
+      try { seen = localStorage.getItem(SEEN) === '1'; } catch(e){}
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!seen && !reduce){
+        b.classList.add('is-attention');
+        b.addEventListener('animationend', function(ev){
+          if (ev.animationName === 'theme-pulse') markSeen(b);
+        });
+      }
+      b.addEventListener('click', function(){
+        markSeen(b);
+        set(root.getAttribute('data-theme') === 'vellum' ? 'observatory' : 'vellum');
+      });
     }
     var f = document.querySelector('[data-filter-for]');
     if (f){

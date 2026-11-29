@@ -1,4 +1,5 @@
-/* Michaelangelo's nine spiritual plates for the TVV black column on soul.techvestventures.com.
+/* Michaelangelo's nine spiritual plates for the TVV black column on soul.techvestventures.com,
+   plus the In the Words of Scripture group.
    Rendered by SOUL_COLUMN_RENDER() right after the column markup, so the column is drawn in the first frame. */
 window.SOUL_COLUMN = [
   { slug: "00-summary", link: "index.html", caption: "The Threshold of Light", label: "Summary",
@@ -20,6 +21,14 @@ window.SOUL_COLUMN = [
   { slug: "08-ai-consciousness", link: "ai-consciousness.html", caption: "The Reflected Mirror", label: "08 · AI Consciousness",
     alt: "A crimson flame beside a crystalline column of golden light" }
 ];
+window.SOUL_SCRIPTURE = [
+  { link: "scripture-jesus-on-the-soul.html", label: "S1 · Jesus" },
+  { link: "scripture-all-souls-are-mine.html", label: "S2 · God" },
+  { link: "scripture-moses-living-soul.html", label: "S3 · Moses" },
+  { link: "scripture-apostles-on-the-soul.html", label: "S4 · Apostles" },
+  { link: "scripture-open-questions.html", label: "S5 · Open questions" },
+  { link: "scripture-one-soul-many-voices.html", label: "S6 · Comparison" }
+];
 window.SOUL_COLUMN_RENDER = function(){
   var list = document.getElementById('cosmos-list'); if (!list) return;
   var here = location.pathname.split('/').pop() || 'index.html';
@@ -38,8 +47,25 @@ window.SOUL_COLUMN_RENDER = function(){
     a.appendChild(img); a.appendChild(cap); a.appendChild(lab); li.appendChild(a); list.appendChild(li);
   });
   var col = document.getElementById('cosmos');
+  var block = document.createElement('div');
+  block.className = 'cosmos-scripture-block';
+  var title = document.createElement('a');
+  title.className = 'cosmos-group-title';
+  title.href = 'index.html#scripture';
+  title.textContent = 'In the Words of Scripture';
+  var ul = document.createElement('ul');
+  ul.className = 'cosmos-scripture';
+  ul.setAttribute('aria-label', 'In the Words of Scripture');
+  window.SOUL_SCRIPTURE.forEach(function(it){
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = it.link; a.textContent = it.label;
+    if (it.link === here) a.setAttribute('aria-current', 'page');
+    li.appendChild(a); ul.appendChild(li);
+  });
+  block.appendChild(title); block.appendChild(ul);
+  col.insertBefore(block, list.nextSibling);
   var y = 0; try { y = +sessionStorage.getItem('soul-col-y'); } catch(e){}
-  var cur = list.querySelector('[data-here]');
+  var cur = list.querySelector('[data-here]') || ul.querySelector('[aria-current="page"]');
   if (y) col.scrollTop = y; else if (cur && innerWidth > 820) col.scrollTop = Math.max(0, cur.parentNode.offsetTop - 90);
   addEventListener('pagehide', function(){ try { sessionStorage.setItem('soul-col-y', col.scrollTop); } catch(e){} });
 };
