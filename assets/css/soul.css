@@ -302,3 +302,27 @@ tbody tr:hover{background:var(--panel-2)}
 @media (prefers-reduced-motion: reduce){
   .theme-toggle.is-attention{animation:none}
 }
+
+/* Site map (home page) */
+.sitemap{margin:1.1rem 0 0}
+.sitemap-scroll{background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:clamp(.5rem,1.6vw,1.2rem); overflow-x:auto; -webkit-overflow-scrolling:touch}
+.sitemap-svg{display:block; width:100%; height:auto; max-width:1100px; margin:0 auto}
+.sitemap-tall{display:none}
+.sitemap figcaption{margin-top:.6rem; font-family:var(--verdana); font-size:.8rem; color:var(--muted)}
+@media (max-width:640px){.sitemap-wide{display:none} .sitemap-tall{display:block; max-width:520px} .sitemap-scroll{padding:.35rem}}
+.sitemap-svg .sm-node rect{fill:var(--panel);stroke:var(--gold);stroke-width:1.6}
+.sitemap-svg .sm-hdr rect{fill:var(--b-fai-bg);stroke:var(--gold-hi);stroke-width:2.6}
+.sitemap-svg .sm-home rect{fill:var(--b-fai-bg);stroke:var(--gold-hi);stroke-width:3}
+.sitemap-svg .sm-t{fill:var(--head);font-family:Georgia,"Times New Roman",serif}
+.sitemap-svg .sm-hdr .sm-t,.sitemap-svg .sm-home .sm-t{fill:var(--b-fai-fg)}
+.sitemap-svg .sm-n{fill:var(--gold-hi);font-family:Verdana,Geneva,"DejaVu Sans",sans-serif;font-weight:bold}
+.sitemap-svg .sm-s{fill:var(--muted);font-family:Verdana,Geneva,"DejaVu Sans",sans-serif}
+.sitemap-svg .sm-e{stroke:var(--gold);fill:none;stroke-width:1.8}
+.sitemap-svg .sm-dash{stroke-dasharray:6 5}
+.sitemap-svg .sm-loop{stroke:var(--crimson-hi);fill:none;stroke-width:2.4}
+.sitemap-svg .sm-ah{fill:var(--gold)}
+.sitemap-svg .sm-ahl{fill:var(--crimson-hi)}
+.sitemap-svg .sm-panel{fill:var(--panel-2);stroke:var(--line);stroke-width:1.2}
+.sitemap-svg .sm-loopt{fill:var(--crimson-hi);font-family:Verdana,Geneva,"DejaVu Sans",sans-serif;font-weight:bold}
+.sitemap-svg a:hover rect,.sitemap-svg a:focus rect{stroke:var(--link-hover);stroke-width:3}
+.sitemap-svg a:focus{outline:none}
